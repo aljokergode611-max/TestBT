@@ -1,4 +1,4 @@
-name: Build HAWARIBLE IPA
+name: Build HAWARIBLE V3 Final IPA
 
 on:
   workflow_dispatch:
@@ -17,7 +17,7 @@ jobs:
       - name: Extract project
         run: |
           mkdir -p project
-          unzip -q HAWARIBLE-v3-GitHub-Ready.zip -d project
+          unzip -q HAWARIBLE-v3-Final.zip -d project
 
       - name: Build IPA
         working-directory: project
@@ -26,9 +26,14 @@ jobs:
       - name: Verify IPA
         run: unzip -tq project/HAWARIBLE-unsigned.ipa
 
+      - name: Rename IPA
+        run: |
+          mv project/HAWARIBLE-unsigned.ipa HAWARIBLE-V3-Final.ipa
+
       - name: Upload IPA
         uses: actions/upload-artifact@v4
         with:
-          name: HAWARIBLE-IPA
-          path: project/HAWARIBLE-unsigned.ipa
+          name: HAWARIBLE-V3-Final-IPA
+          path: HAWARIBLE-V3-Final.ipa
           if-no-files-found: error
+          retention-days: 30
